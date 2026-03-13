@@ -1,0 +1,10 @@
+{
+  "extensionName": {
+    "message": "ذِكر",
+    "description": "Extension name"
+  },
+  "extensionDescription": {
+    "message": "تذكير بالأذكار والاستغفار - لا تنسَ ذكر الله",
+    "description": "Extension description"
+  }
+}

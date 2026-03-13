@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <img src="../icons/icon48.png" alt="" width="28" height="28">
+      <h1>ذِكر</h1>
+    </header>
+
+    <div class="setting">
+      <div class="setting-info">
+        <span class="setting-label">تفعيل التذكير</span>
+      </div>
+      <label class="toggle">
+        <input type="checkbox" id="toggle-enabled" checked>
+        <span class="toggle-slider"></span>
+      </label>
+    </div>
+
+    <div class="setting">
+      <div class="setting-info">
+        <span class="setting-label">الفترة</span>
+        <span class="setting-desc" id="interval-desc">كل ساعة</span>
+      </div>
+      <select id="interval" class="select">
+        <option value="30">30 دقيقة</option>
+        <option value="60" selected>ساعة</option>
+        <option value="120">ساعتين</option>
+        <option value="180">3 ساعات</option>
+      </select>
+    </div>
+
+    <div class="setting">
+      <div class="setting-info">
+        <span class="setting-label">موقع النافذة</span>
+      </div>
+      <select id="position" class="select">
+        <option value="right" selected>يمين</option>
+        <option value="left">يسار</option>
+      </select>
+    </div>
+
+    <button class="btn-show" id="btn-show-now">
+      أظهر ذكراً الآن
+    </button>
+
+    <div class="status" id="status"></div>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
