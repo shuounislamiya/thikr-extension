@@ -8,8 +8,27 @@ const DEFAULT_SETTINGS = {
   enabled: true,
   interval: 60,
   position: 'right',
-  lastIndex: 0
+  shuffleQueue: [],
+  lastShownIndex: -1
 };
+
+function shuffleInPlace(arr) {
+  for (let i = arr.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [arr[i], arr[j]] = [arr[j], arr[i]];
+  }
+  return arr;
+}
+
+function buildShuffleQueue(length, avoidFirst) {
+  const queue = Array.from({ length }, (_, i) => i);
+  shuffleInPlace(queue);
+  // لا تبدأ الدفعة الجديدة بنفس آخر ذكر ظهر
+  if (avoidFirst >= 0 && queue.length > 1 && queue[0] === avoidFirst) {
+    [queue[0], queue[1]] = [queue[1], queue[0]];
+  }
+  return queue;
+}
 
 let athkarList = [];
 
@@ -58,11 +77,18 @@ async function sendThikrToAllTabs(forceShow) {
   const athkar = await loadAthkar();
   if (athkar.length === 0) return;
 
-  const index = settings.lastIndex % athkar.length;
+  // عشوائي مع منع التكرار: ندير قائمة فهارس مخلوطة، نأخذ الأول، نعيد الخلط عند الانتهاء
+  let queue = Array.isArray(settings.shuffleQueue) ? settings.shuffleQueue : [];
+  const queueInvalid = queue.length === 0 || queue.some(i => i >= athkar.length);
+  if (queueInvalid) {
+    queue = buildShuffleQueue(athkar.length, settings.lastShownIndex);
+  }
+
+  const index = queue.shift();
   const thikr = athkar[index];
 
-  // تحديث الفهرس للذكر التالي
-  settings.lastIndex = (index + 1) % athkar.length;
+  settings.shuffleQueue = queue;
+  settings.lastShownIndex = index;
   await saveSettings(settings);
 
   const message = {

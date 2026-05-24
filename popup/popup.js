@@ -60,7 +60,14 @@
 
   function updateIntervalDesc() {
     const val = parseInt(intervalSelect.value);
-    const labels = { 30: 'كل 30 دقيقة', 60: 'كل ساعة', 120: 'كل ساعتين', 180: 'كل 3 ساعات' };
+    const labels = {
+      10: 'كل 10 دقائق',
+      15: 'كل 15 دقيقة',
+      20: 'كل 20 دقيقة',
+      30: 'كل 30 دقيقة',
+      60: 'كل 60 دقيقة',
+      90: 'كل 90 دقيقة'
+    };
     intervalDesc.textContent = labels[val] || '';
   }
 

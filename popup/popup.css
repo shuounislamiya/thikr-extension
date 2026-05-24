@@ -14,8 +14,8 @@
 body {
   width: 300px;
   font-family: 'IBM Plex Sans Arabic', 'Segoe UI', Tahoma, Arial, sans-serif;
-  background: #fafafa;
-  color: #1a1a1a;
+  background: linear-gradient(160deg, #0a1838 0%, #0e2152 60%, #0a1838 100%);
+  color: #eef2ff;
   direction: rtl;
 }
 
@@ -29,13 +29,14 @@ header {
   gap: 10px;
   margin-bottom: 20px;
   padding-bottom: 14px;
-  border-bottom: 2px solid #1a3a7a;
+  border-bottom: 2px solid rgba(150, 180, 255, 0.25);
 }
 
 header h1 {
   font-size: 20px;
   font-weight: 700;
-  color: #1a3a7a;
+  color: #ffffff;
+  letter-spacing: 0.5px;
 }
 
 .setting {
@@ -43,7 +44,7 @@ header h1 {
   align-items: center;
   justify-content: space-between;
   padding: 12px 0;
-  border-bottom: 1px solid #eee;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
 }
 
 .setting-info {
@@ -55,28 +56,35 @@ header h1 {
 .setting-label {
   font-size: 14px;
   font-weight: 500;
+  color: #eef2ff;
 }
 
 .setting-desc {
   font-size: 11px;
-  color: #999;
+  color: rgba(200, 215, 255, 0.6);
 }
 
 .select {
   padding: 6px 10px;
-  border: 1px solid #ddd;
+  border: 1px solid rgba(150, 180, 255, 0.25);
   border-radius: 8px;
-  background: #fff;
+  background: rgba(10, 24, 56, 0.6);
   font-size: 13px;
   font-family: inherit;
-  color: #333;
+  color: #eef2ff;
   cursor: pointer;
   direction: rtl;
 }
 
 .select:focus {
   outline: none;
-  border-color: #1a3a7a;
+  border-color: #6f8fd9;
+  box-shadow: 0 0 0 2px rgba(111, 143, 217, 0.2);
+}
+
+.select option {
+  background: #0a1838;
+  color: #eef2ff;
 }
 
 /* Toggle */
@@ -97,7 +105,7 @@ header h1 {
   position: absolute;
   cursor: pointer;
   top: 0; left: 0; right: 0; bottom: 0;
-  background: #ccc;
+  background: rgba(255, 255, 255, 0.15);
   border-radius: 24px;
   transition: 0.3s;
 }
@@ -115,7 +123,7 @@ header h1 {
 }
 
 .toggle input:checked + .toggle-slider {
-  background: #1a3a7a;
+  background: linear-gradient(135deg, #2a4eb8, #4a7fd6);
 }
 
 .toggle input:checked + .toggle-slider::before {
@@ -127,19 +135,20 @@ header h1 {
   width: 100%;
   margin-top: 16px;
   padding: 12px;
-  background: linear-gradient(135deg, #1a3a7a, #2952a3);
+  background: linear-gradient(135deg, #1a3573, #2952a3);
   color: #fff;
-  border: none;
+  border: 1px solid rgba(150, 180, 255, 0.2);
   border-radius: 10px;
   font-size: 15px;
   font-weight: 600;
   font-family: inherit;
   cursor: pointer;
-  transition: opacity 0.2s;
+  transition: opacity 0.2s, transform 0.1s;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
 }
 
 .btn-show:hover {
-  opacity: 0.9;
+  opacity: 0.92;
 }
 
 .btn-show:active {
@@ -150,7 +159,7 @@ header h1 {
 .status {
   text-align: center;
   font-size: 12px;
-  color: #1a3a7a;
+  color: #b8c8ff;
   margin-top: 10px;
   min-height: 16px;
   transition: opacity 0.3s;

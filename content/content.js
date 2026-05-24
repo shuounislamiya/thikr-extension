@@ -8,12 +8,27 @@
 
   const OVERLAY_ID = 'thikr-overlay';
   const FONT_URL = chrome.runtime.getURL('fonts/IBMPlexSansArabic-Regular.woff2');
+  const LOGO_URL = chrome.runtime.getURL('icons/logo.png');
   let autoHideTimer = null;
+
+  function computeDuration(text) {
+    const MIN_MS = 6000;
+    const MAX_MS = 25000;
+    const PER_WORD_MS = 500;
+    const REFLECTION_MS = 2000;
+    const words = text
+      .replace(/[﴿﴾ۚۖۗۙۘۛۜ*]/g, ' ')
+      .split(/\s+/)
+      .filter(w => /[؀-ۿa-zA-Z]/.test(w));
+    const raw = words.length * PER_WORD_MS + REFLECTION_MS;
+    return Math.min(MAX_MS, Math.max(MIN_MS, raw));
+  }
 
   function showThikr(thikr, position) {
     hideThikr();
 
     const text = typeof thikr === 'string' ? thikr : thikr.text;
+    const durationMs = computeDuration(text);
     const container = document.createElement('div');
     container.id = OVERLAY_ID;
 
@@ -51,9 +66,10 @@
           font-family: 'IBM Plex Sans Arabic', 'Segoe UI', Tahoma, Arial, sans-serif;
         }
         .thikr-card {
-          background: linear-gradient(135deg, #1a3a7a 0%, #2952a3 50%, #1a3a7a 100%);
+          background: linear-gradient(135deg, #0a1838 0%, #142a6b 50%, #0a1838 100%);
+          border: 1px solid rgba(150, 180, 255, 0.18);
           border-radius: 16px;
-          box-shadow: 0 8px 32px rgba(26,58,122,0.4), 0 2px 8px rgba(0,0,0,0.2);
+          box-shadow: 0 8px 32px rgba(5, 12, 35, 0.55), 0 2px 8px rgba(0,0,0,0.3);
           padding: 28px 24px;
           direction: rtl;
           text-align: center;
@@ -99,10 +115,12 @@
           margin-bottom: 16px;
         }
         .thikr-icon {
-          font-size: 22px;
-          margin-bottom: 6px;
           display: block;
-          opacity: 0.9;
+          width: 56px;
+          height: 56px;
+          margin: 0 auto 8px;
+          opacity: 0.95;
+          object-fit: contain;
         }
         .thikr-text {
           font-size: 19px;
@@ -118,7 +136,7 @@
           height: 3px;
           background: linear-gradient(90deg, rgba(255,255,255,0.5), rgba(200,220,255,0.8));
           border-radius: 0 0 16px 16px;
-          animation: thikr-countdown 15s linear forwards;
+          animation: thikr-countdown ${durationMs}ms linear forwards;
         }
         @keyframes thikr-countdown {
           from { width: 100%; }
@@ -127,7 +145,8 @@
       </style>
       <div class="thikr-card">
         <button class="thikr-close" title="\u0625\u063a\u0644\u0627\u0642">\u00D7</button>
-        <span class="thikr-icon">\u262A</span>
+        <img class="thikr-icon" src="${LOGO_URL}" alt="">
+
         <div class="thikr-header">\u0644\u0627 \u062a\u0646\u0633\u064e \u0630\u0643\u0631 \u0627\u0644\u0644\u0647</div>
         <div class="thikr-text">${escapeHTML(text)}</div>
         <div class="thikr-progress"></div>
@@ -146,7 +165,7 @@
 
     autoHideTimer = setTimeout(() => {
       fadeOutAndRemove(container);
-    }, 15000);
+    }, durationMs);
   }
 
   function hideThikr() {
